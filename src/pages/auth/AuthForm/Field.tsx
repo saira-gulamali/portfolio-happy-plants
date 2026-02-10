@@ -1,4 +1,10 @@
-const Field = (props) => {
+type FieldProps = {
+  field: { label: string; type: string };
+  value: string;
+  onChange: (value: string) => void;
+};
+
+const Field = (props: FieldProps) => {
   const { field, value, onChange } = props;
   return (
     <div className="flex flex-col gap-2 w-full">

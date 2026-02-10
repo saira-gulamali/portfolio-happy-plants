@@ -1,11 +1,16 @@
 import { useState } from "react";
-import Field from "./field";
+import Field from "./Field";
 
-const AuthForm = (props) => {
+type AuthFormProps = {
+  fields: { label: string; type: string }[];
+  submitButtonLabel: string;
+};
+
+const AuthForm = (props: AuthFormProps) => {
   const { fields, submitButtonLabel } = props;
 
   const [values, setValues] = useState(() => {
-    const initialValues = {};
+    const initialValues: Record<string, string> = {};
     for (let field of fields) {
       initialValues[field.label] = "";
     }
@@ -21,7 +26,7 @@ const AuthForm = (props) => {
             key={field.label}
             field={field}
             value={values[field.label]}
-            onChange={(value) => {
+            onChange={(value: string) => {
               setValues({ ...values, [field.label]: value });
             }}
           />

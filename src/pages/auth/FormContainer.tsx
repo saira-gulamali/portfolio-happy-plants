@@ -1,7 +1,10 @@
 // https://static-task-assets.react-formula.com/capstone_sign_in_scene.png
 // https://static-task-assets.react-formula.com/capstone_logo_dark.png
+type FormContainerProps = {
+  children: React.ReactNode;
+};
 
-const FormContainer = (props) => {
+const FormContainer = (props: FormContainerProps) => {
   const { children } = props;
 
   return (
